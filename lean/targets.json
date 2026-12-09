@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-151458-3393-SuilONonTransmissionRegularZeroMiddleDistanceSpectrum",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let \\(G\\) be a finite connected simple graph whose distance matrix has exactly three distinct eigenvalues, with \\(0\\) the middle one. Suppose \\(G\\) is not transmission-regular. Must \\(G\\) be isomorphic to \\(G_{36}\\) or \\(G_{55}\\)?",
+          "title": "Suil O’s classification question for non-transmission-regular graphs with three distance eigenvalues",
+          "value": "The question asks whether the two isomorphism classes found by Seidel switching exhaust the graphs with this distance spectrum condition and unequal transmissions, allowing arbitrary diameter and arbitrary constructions."
+        },
+        "zh": {
+          "statement": "设 \\(G\\) 是一张有限连通简单图，其距离矩阵恰有三个不同的特征值，中间的特征值是 \\(0\\)。若 \\(G\\) 不是传输正则图，那么 \\(G\\) 是否必与 \\(G_{36}\\) 或 \\(G_{55}\\) 同构？",
+          "title": "中间距离特征值为零的非传输正则图分类（Suil O 第 4 节）",
+          "value": "本题问这两个经 Seidel 切换得到的同构类能否穷尽满足上述距离谱条件且传输量不恒定的图，允许任意直径和构造方式。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Suil O"
+        ],
+        "locator": "arXiv:2611.00126v1, §4, “Concluding Remarks,” final sentence (printed p. 10). Theorem 1.3 and Figure 1 (printed p. 3) define the two comparison graphs.",
+        "path": "README.md",
+        "prior_credit": "Suil O constructs the two examples and classifies the specified diameter-two equitable switches in Theorem 1.3. TrureTuring contributors refute the unrestricted classification in the fixed Lean declaration D5.S3.Combinatorics.SpectralGraph.SuilODistanceSpectrum.result.",
+        "revision": "06fbba9b23e0b1beb8b01b9ddda25e903d90aefb",
+        "sha256": "f7bfd19a65bfab2c15b2744b7ace7c7eb676be220bdf0316ca9a4e4f91d555eb"
+      },
+      "state": "preparing",
+      "target_digest": "3aa41ba09ba8118c383492502499045e107278618ffd706072ba41cc2e5a8180"
+    }
+  }
 }
