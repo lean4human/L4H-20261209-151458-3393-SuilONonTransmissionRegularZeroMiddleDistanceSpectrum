@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Disconnected graphs fall outside the connectedness hypothesis. Empty and singleton vertex types cannot supply two vertices with unequal transmissions.",
+      "clause": "finite-connected-simple-graph",
+      "conclusion": "For each graph in this domain, the proposed consequence is existence of an isomorphism to at least one of the two comparison graphs.",
+      "definitions": "SimpleGraph gives a symmetric irreflexive adjacency relation. G.Connected specifies graph connectedness on the whole vertex type.",
+      "dependencies": "Mathlib supplies Fintype, DecidableEq, SimpleGraph and SimpleGraph.Connected. The quantifier is stated in terms of an arbitrary vertex type.",
+      "hypotheses": "Finiteness is supplied by Fintype and connectedness by the first implication. The spectral and transmission conditions then restrict the same graph.",
+      "nonvacuity": "Theorem 1.3 gives connected examples G36 and G55 of diameter two with the specified spectra and unequal transmissions.",
+      "quantifiers": "The binder ranges over every finite vertex type V and every simple graph G on V. The finite type and decidable equality instances encode data available on any finite vertex set.",
+      "scope_and_credit": "Section 1, printed page 1, gives Suil O’s finite simple graph convention. Section 4, printed page 10, asks the question for connected graphs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A vertex has distance zero from itself. Vertices at distance greater than two keep their actual shortest-path distances in the matrix.",
+      "clause": "shortest-path-distance-matrix",
+      "conclusion": "Both the spectral hypothesis and the transmission sums use this matrix of distances for the original graph G.",
+      "definitions": "G.dist measures shortest-path length in edges. Casting the natural number to ℝ gives the real entry used by the spectral hypothesis.",
+      "dependencies": "Mathlib supplies graph distances, real matrices indexed by V, and the natural number embedding in ℝ.",
+      "hypotheses": "The ambient connectedness assumption ensures there is a path between every pair, so the entries on the target domain are genuine finite path lengths.",
+      "nonvacuity": "The theorem’s examples have adjacent pairs at distance one and nonadjacent pairs at distance two, both represented by the same entry formula.",
+      "quantifiers": "The distance matrix has one row and column for each vertex of the quantified graph. Its entry formula applies to every ordered pair of vertices.",
+      "scope_and_credit": "The matrix follows the opening definition in Section 1 on printed page 1. Section 4 uses that definition across all connected graphs in its question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated occurrences of an eigenvalue are allowed. The equalities a = 0 or b = 0 and spectra with fewer than three distinct values are excluded.",
+      "clause": "three-distinct-eigenvalues-zero-middle",
+      "conclusion": "This is a spectral premise for the universal classification. The conclusion remains an isomorphism to G36 or G55.",
+      "definitions": "The real spectrum of a finite real matrix is its set of real eigenvalues. A simple undirected graph has a real symmetric distance matrix, so its eigenvalues are real.",
+      "dependencies": "The Mathlib spectrum is taken over ℝ on the finite square matrix built from G.dist. No eigenvalue multiplicity is fixed by the target.",
+      "hypotheses": "The equality requires all three values to occur and excludes every additional eigenvalue. The strict inequalities a < 0 < b put zero between distinct nonzero values.",
+      "nonvacuity": "Theorem 1.3 gives distinct eigenvalue sets {54, 0, −6} and {81, 0, −9}. Each exhibits a strictly negative and a strictly positive witness.",
+      "quantifiers": "Each graph has its own existential real witnesses a and b. The same witnesses determine the entire set of spectral values of that graph.",
+      "scope_and_credit": "The spectral premise follows the last sentence of Section 4 and the description of the three ordered values in Section 1 on printed page 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal vertices cannot witness inequality. A constant transmission function, including a singleton case, fails the premise. The diagonal zero contributes zero to the sum.",
+      "clause": "unequal-vertex-transmissions",
+      "conclusion": "The unequal row sums select which graphs must satisfy the proposed disjunction of isomorphism classes.",
+      "definitions": "The frozen transmission is Finset.univ.sum of the row of the real distance matrix. The natural distance sum embeds additively and injectively into ℝ.",
+      "dependencies": "The formula uses Fintype, Finset.univ.sum and the same distance matrix used in the spectral condition. Classical logic converts failure of constancy to witnesses.",
+      "hypotheses": "Existence of unequal row sums is equivalent to failure of constancy of the transmission function. Connectedness and the spectral condition still apply.",
+      "nonvacuity": "The first assertion of Theorem 1.3 states that each of the two named graphs has unequal vertex transmissions.",
+      "quantifiers": "For each graph, the hypothesis requires two vertices x and y with unequal sums. The definition of each sum ranges over every vertex of the same graph.",
+      "scope_and_credit": "Suil O defines transmission regularity in Section 1, printed page 1, and explicitly asks about its failure in the final sentence of Section 4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Pairs within either part retain their original adjacency. The relation is symmetric, and SimpleGraph.fromRel excludes loops.",
+      "clause": "seidel-switch",
+      "conclusion": "The switch yields the graph on the same vertices with exactly the cross-part edge and nonedge exchanges in the frozen definition.",
+      "definitions": "The predicate part marks membership in X. Equivalent membership keeps adjacency, and different membership reverses it.",
+      "dependencies": "Classical.propDecidable supplies a decision for the membership equivalence. SimpleGraph.fromRel constructs the corresponding simple graph.",
+      "hypotheses": "The base graph is simple. Both chosen subsets identify the switch used to define a comparison graph, independently of the graph quantified in the main proposition.",
+      "nonvacuity": "The column in the 6×6 grid and the ten pairs in the triangular graph are nonempty proper subsets, so each comparison switch has cross-part pairs.",
+      "quantifiers": "For each comparison graph and its specified subset, the switching rule applies to all distinct pairs of vertices of that comparison graph.",
+      "scope_and_credit": "The definition follows Section 1 at the page 2 to page 3 break. The equitable partition hypotheses in Theorem 1.3 concern its separate classification.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All six vertices within the selected column remain pairwise adjacent. Pairs joining the column to its complement have their adjacency reversed.",
+      "clause": "grid-comparison-g36",
+      "conclusion": "The resulting 36-vertex graph represents the first graph isomorphism class named in the question.",
+      "definitions": "For distinct grid vertices, equality of the first or second coordinate defines adjacency in K6 □ K6. Fixing the second coordinate selects a column.",
+      "dependencies": "The frozen graph36 uses the frozen gridGraph and seidelSwitch. SimpleGraph.fromRel removes the diagonal from the same-coordinate relation.",
+      "hypotheses": "The grid graph and its selected column supply the two inputs to seidelSwitch. A relabeling of the coordinate sends any chosen column to this one.",
+      "nonvacuity": "Fin 6 × Fin 6 has 36 vertices and the chosen part has six. Figure 1(a) describes the same nontrivial switch.",
+      "quantifiers": "The comparison graph uses all pairs of elements of Fin 6. The switching set consists of the six pairs whose second coordinate is zero.",
+      "scope_and_credit": "Suil O introduces G36 before Theorem 1.3 and depicts it in Figure 1(a), printed page 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Identical pairs have no loop. A pair intersecting another at either coordinate is detected, and any choice of distinguished point gives an isomorphic switch.",
+      "clause": "triangular-comparison-g55",
+      "conclusion": "The switch of this triangular graph at its ten pairs through zero represents the second isomorphism class in the question.",
+      "definitions": "The four component equalities express intersection. The frozen graph55 switches at the vertices satisfying x.val.1 = 0 ∨ x.val.2 = 0.",
+      "dependencies": "The frozen subtype, triangularGraph and graph55 implement the base graph, the intersection relation and the fixed-point switch.",
+      "hypotheses": "The strict order on the two entries chooses a unique representative and excludes repeated elements. The label zero is the distinguished point of the switching subset.",
+      "nonvacuity": "The 55 increasing pairs include exactly ten through zero. They form the clique used for switching in Figure 1(b).",
+      "quantifiers": "Each vertex represents one two-element subset of Fin 11 by its increasing pair. The rule is applied to every pair of such vertices.",
+      "scope_and_credit": "Suil O defines T(m) on printed page 2 and specifies G55 before Theorem 1.3 and in Figure 1(b), printed page 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The formulas address graphs of any diameter and construction. The two alternatives have distinct orders of 36 and 55, so a graph of any other order lies outside both.",
+      "clause": "classification-direction",
+      "conclusion": "The frozen target states the affirmative universal implication asked about in Section 4. Its negation is the direction of the registered TrureTuring result.",
+      "definitions": "Nonempty of a graph isomorphism type expresses existence of a vertex bijection preserving adjacency. The disjunction gives the two permitted isomorphism classes.",
+      "dependencies": "Mathlib supplies graph isomorphism. The frozen target uses the two comparison graphs defined in the same file and imports Mathlib alone.",
+      "hypotheses": "The preceding premises are connectedness, the three distinct real distance eigenvalues with zero in the middle, and unequal vertex transmissions.",
+      "nonvacuity": "Theorem 1.3 puts both examples in the hypothesis class. The fixed TrureTuring result gives another member of that class whose order exceeds 257.",
+      "quantifiers": "The affirmative answer quantifies over all graphs satisfying the three premises. For each such graph, at least one of the two existential isomorphism alternatives must hold.",
+      "scope_and_credit": "Suil O poses the unrestricted question in the last sentence of Section 4. TrureTuring contributors supply the later refutation at the fixed result declaration.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3a7bf181f268ff6eda8e50a234c383297f8ce93956c7f8bcb31299eac6c200e1",
+  "repository": "lean4human/L4H-20261209-151458-3393-SuilONonTransmissionRegularZeroMiddleDistanceSpectrum",
+  "reviewer_operation": "site-review-XaOt40L_xpWUagKCNhstqYINuoBTR7_GcJCcv0k2JCA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README’s question is the affirmative form of the last sentence of Section 4. Together the clauses cover the connected graph domain, exactly three distinct distance eigenvalues with middle value zero, failure of transmission regularity, and the two isomorphism alternatives. Section 1 supplies the finite simple graph convention, shortest-path matrix, row sums, and precise switches used by the comparison graphs. Each clause is anchored to verbatim frozen README and Target.lean bytes. The separate constructions and restricted theorem on printed page 3 give examples and context. The final question permits arbitrary diameter and graph construction.",
+  "source_digest": "f7bfd19a65bfab2c15b2744b7ace7c7eb676be220bdf0316ca9a4e4f91d555eb",
+  "target_id": "proposition"
+}
