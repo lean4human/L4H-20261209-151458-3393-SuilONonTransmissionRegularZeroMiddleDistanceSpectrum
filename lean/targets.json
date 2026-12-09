@@ -24,6 +24,30 @@
           "value": "本题问这两个经 Seidel 切换得到的同构类能否穷尽满足上述距离谱条件且传输量不恒定的图，允许任意直径和构造方式。"
         }
       },
+      "review": {
+        "boundary_cases": "Three distinct values require strict signs on either side of zero. Repeated eigenvalues are allowed as matrix multiplicities. Empty and singleton cases have no unequal transmissions. The comparison graph definitions discard loops.",
+        "correspondence": {
+          "conclusion": "The disjunction asserts that G is isomorphic to G36 or to G55. It expresses the affirmative answer to the final sentence of Section 4.",
+          "correspondence": "The README matches the paper’s domain, spectrum, transmission and question direction. The Lean definitions give the same distance matrix and the switches of a column in the 6×6 grid and the pairs through a point in T(11).",
+          "definitions": "Section 1 gives finite simple graphs, the shortest-path distance matrix and transmission as its row sum on printed page 1. Printed pages 2–3 define the lattice and triangular graphs and their prescribed Seidel switches.",
+          "hypotheses": "The Lean target quantifies over a finite simple graph, requires connectedness, fixes the distinct spectrum by equality to {0, a, b} with a < 0 < b, and requires vertices with different row sums.",
+          "reviewer": "site-review-XaOt40L_xpWUagKCNhstqYINuoBTR7_GcJCcv0k2JCA",
+          "scope": "The question applies across all diameters and graph constructions. Theorem 1.3 proves a classification for the stated diameter-two switches with an equitable partition of a strongly regular base graph of smallest adjacency eigenvalue −2.",
+          "source_statement": "Suil O, arXiv:2611.00126v1, Section 4, final sentence, printed page 10, asks whether G36 and G55 exhaust the connected graphs with exactly three distinct distance eigenvalues, zero in the middle, and unequal transmissions."
+        },
+        "dependencies": "The frozen target uses only Mathlib and its own graph and matrix definitions. The later refutation is a separate TrureTuring contribution at revision 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+        "domains": "The vertex type is finite with decidable equality. SimpleGraph gives undirected loop-free adjacency, and G.Connected is the hypothesis that supports shortest-path distances. Eigenvalues and transmission sums are represented over ℝ.",
+        "evidence": {
+          "audit_sha256": "6c2fbfd418de116e08a9fa3246080c81934343ae27e59ce94302f0fe1ba5159d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3a7bf181f268ff6eda8e50a234c383297f8ce93956c7f8bcb31299eac6c200e1"
+        },
+        "nonvacuity": "Theorem 1.3 exhibits G36 and G55 with distinct distance eigenvalue sets {54, 0, −6} and {81, 0, −9} and unequal transmissions, so actual graphs satisfy all antecedents.",
+        "preparer": "site-publication-06fbba9b23e0b1beb8b01b9ddda25e903d90aefb",
+        "reviewer": "site-review-XaOt40L_xpWUagKCNhstqYINuoBTR7_GcJCcv0k2JCA",
+        "source_sha256": "f7bfd19a65bfab2c15b2744b7ace7c7eb676be220bdf0316ca9a4e4f91d555eb",
+        "target_digest": "3aa41ba09ba8118c383492502499045e107278618ffd706072ba41cc2e5a8180"
+      },
       "source": {
         "authors": [
           "Suil O"
@@ -34,7 +58,7 @@
         "revision": "06fbba9b23e0b1beb8b01b9ddda25e903d90aefb",
         "sha256": "f7bfd19a65bfab2c15b2744b7ace7c7eb676be220bdf0316ca9a4e4f91d555eb"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3aa41ba09ba8118c383492502499045e107278618ffd706072ba41cc2e5a8180"
     }
   }
